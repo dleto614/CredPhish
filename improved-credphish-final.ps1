@@ -70,7 +70,7 @@ if ($psMajor -le 5) {
     [void][Windows.Security.Credentials.UI.CredentialPicker, Windows.Security.Credentials.UI, ContentType = WindowsRuntime]
     $asTask = $asTask.MakeGenericMethod(([Windows.Security.Credentials.UI.CredentialPickerResults]))
     $opt = [Windows.Security.Credentials.UI.CredentialPickerOptions]::new()
-    $opt.CredentialSaveOption = [Windows.Security.Credentials.UI.CredentialSaveOption]::Hidden   # No checkbox. From testing, when checked, it would save the credentials and this would lead for the script to print the saved scripts.
+    $opt.CredentialSaveOption = [Windows.Security.Credentials.UI.CredentialSaveOption]::Hidden   # No checkbox. From testing, when checked, it would save the credentials and this would lead for the script to print the saved credentials which is problematic.
     $opt.AuthenticationProtocol = 0
     $opt.Caption = $promptCaption
     $opt.Message = $promptMessage
